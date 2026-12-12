@@ -9,7 +9,3 @@ export function applyComplementRules(items, primaryCategories, complementCategor
   };
 }
 
-export function enforceComplementRules(items, primaryCategories, complementCategories) {
-  return applyComplementRules(items, primaryCategories, complementCategories).items;
-}
-

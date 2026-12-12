@@ -3,16 +3,7 @@ import {
   buildDeliveryPaymentReminder,
   buildFriendlyOrderError,
   buildWhatsappOrderMessage,
-  normalizePhoneForDisplay,
 } from "./orderMessages.js";
-
-describe("normalizePhoneForDisplay", () => {
-  it("deja solo dígitos con prefijo +", () => {
-    expect(normalizePhoneForDisplay("+51 987-654-321")).toBe("+51987654321");
-    expect(normalizePhoneForDisplay("")).toBe("");
-    expect(normalizePhoneForDisplay(null)).toBe("");
-  });
-});
 
 describe("buildDeliveryPaymentReminder", () => {
   it("no genera recordatorio para efectivo", () => {

@@ -4,12 +4,6 @@ export const PAYMENT_LABELS = Object.fromEntries(
   PAYMENT_METHODS.map((method) => [method.id, method.label])
 );
 
-export function normalizePhoneForDisplay(value) {
-  const digits = String(value || "").replace(/\D/g, "");
-  if (!digits) return "";
-  return `+${digits}`;
-}
-
 export function buildDeliveryPaymentReminder(selectedMethod, businessNumber) {
   if (!["yape", "plin", "tarjeta"].includes(selectedMethod)) return null;
 

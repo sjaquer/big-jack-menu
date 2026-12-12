@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyComplementRules, enforceComplementRules } from "./cartRules.js";
+import { applyComplementRules } from "./cartRules.js";
 
 const PRIMARY = ["LAS INTOCABLES"];
 const COMPLEMENTS = ["BEBIDAS"];
@@ -32,11 +32,5 @@ describe("applyComplementRules", () => {
       items: [],
       removed: [],
     });
-  });
-});
-
-describe("enforceComplementRules", () => {
-  it("devuelve solo el array de ítems", () => {
-    expect(enforceComplementRules([soda], PRIMARY, COMPLEMENTS)).toEqual([]);
   });
 });
