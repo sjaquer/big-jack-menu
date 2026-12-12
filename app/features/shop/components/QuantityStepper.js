@@ -8,7 +8,7 @@ export default function QuantityStepper({ value, onChange, onRemove, min = 1, ma
   const canRemove = Boolean(onRemove) && value <= min;
   const small = size === "sm";
   const button = small
-    ? "h-9 w-9 rounded-full border border-white/15 text-white hover:border-bj-yellow hover:text-bj-yellow disabled:opacity-25 disabled:hover:border-white/15 disabled:hover:text-white"
+    ? "h-11 w-11 rounded-full border border-white/15 text-white hover:border-bj-yellow hover:text-bj-yellow disabled:opacity-25 disabled:hover:border-white/15 disabled:hover:text-white"
     : "h-11 w-11 rounded-full bg-white/10 text-white hover:bg-white/15 disabled:opacity-30";
 
   return (

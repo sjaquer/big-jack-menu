@@ -13,7 +13,7 @@ export default function NotFound() {
         Esta calle <span className="text-bj-yellow">no existe</span>
       </h1>
       <p className="max-w-sm text-neutral-300">Ni en el Centro. Vuelve a la carta.</p>
-      <Link href="/" className="btn-streetwear flex h-14 items-center rounded-xl px-8 text-lg">
+      <Link href="/" className="btn-streetwear flex h-14 items-center rounded-full px-8 text-lg">
         Ver la carta
       </Link>
     </main>

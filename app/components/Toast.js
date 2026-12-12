@@ -47,7 +47,7 @@ export default function Toast({ toast, onDismiss, onConfirm }) {
             type="button"
             onClick={onDismiss}
             aria-label="Cerrar aviso"
-            className="shrink-0 rounded-lg p-1 text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+            className="flex h-10 w-10 -mr-2 -mt-2 shrink-0 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
           >
             <X size={16} />
           </button>
@@ -58,14 +58,14 @@ export default function Toast({ toast, onDismiss, onConfirm }) {
             <button
               type="button"
               onClick={onDismiss}
-              className="flex-1 px-3 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-sm font-semibold transition-colors"
+              className="min-h-11 flex-1 rounded-full bg-neutral-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-700"
             >
               Cancelar
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className="flex-1 px-3 py-2 rounded-xl bg-bj-yellow hover:bg-bj-yellow-hover text-black text-sm font-black transition-colors"
+              className="min-h-11 flex-1 rounded-full bg-bj-yellow px-4 py-2 text-sm font-black text-black transition-colors hover:bg-bj-yellow-hover"
             >
               Aceptar
             </button>

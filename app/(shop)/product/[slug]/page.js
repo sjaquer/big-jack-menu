@@ -67,16 +67,16 @@ export default async function ProductPage({ params }) {
       <JsonLd data={buildProductSchema(product)} />
 
       <article className="mx-auto max-w-3xl px-5 pb-8 pt-6">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-black sm:aspect-[5/4]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-[2rem] bg-black sm:aspect-[5/4]">
           <Image
             src={product.image}
             alt={product.name}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
+            className="object-contain"
           />
-          <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium tracking-wider text-neutral-400 backdrop-blur-sm">
+          <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium tracking-wider text-neutral-300 backdrop-blur-sm">
             * Imagen referencial
           </span>
         </div>

@@ -28,19 +28,20 @@ export default function CompactItem({ item, quantityInCart = 0, note, onAdd, onO
             {item.name}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-neutral-400">{formatPrice(min)}</p>
-        {quantityInCart > 0 && <p className="mt-0.5 text-xs text-bj-yellow">{quantityInCart} en tu pedido</p>}
-        {note && <p className="mt-1 text-xs text-neutral-500">{note}</p>}
+        <p className="mt-1 text-sm text-neutral-300">{formatPrice(min)}</p>
+        {quantityInCart > 0 && <p className="mt-0.5 text-xs font-semibold text-bj-yellow">{quantityInCart} en tu pedido</p>}
+        {note && <p className="mt-1 text-xs text-neutral-400">{note}</p>}
       </div>
 
       <button
         type="button"
         onClick={() => onAdd(item)}
         disabled={isUnavailable}
-        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-neutral-700 text-white transition-colors hover:border-bj-yellow hover:text-bj-yellow disabled:opacity-40"
+        className="flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-neutral-700 px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-bj-yellow hover:text-bj-yellow active:scale-95 disabled:opacity-40"
         aria-label={isUnavailable ? `${item.name} agotado` : `Agregar ${item.name}`}
       >
-        <Plus size={22} />
+        <Plus size={16} strokeWidth={2.5} aria-hidden="true" />
+        <span>{isUnavailable ? "Agotado" : "Agregar"}</span>
       </button>
     </article>
   );

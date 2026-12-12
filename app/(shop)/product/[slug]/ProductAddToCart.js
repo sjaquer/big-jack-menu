@@ -11,7 +11,7 @@ import { useShop } from "../../../features/shop/context/ShopContext";
 import { MAX_QTY_PER_ITEM } from "../../../features/shop/constants";
 
 export default function ProductAddToCart({ product }) {
-  const { addProduct, openCart, ready, isOpen, nextOpenLabel } = useShop();
+  const { addProduct, openCart, itemsCount, ready, isOpen, nextOpenLabel } = useShop();
   const [optionId, setOptionId] = useState(product.options?.[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const option = product.options?.find((entry) => entry.id === optionId) || product.options?.[0];
@@ -43,14 +43,14 @@ export default function ProductAddToCart({ product }) {
         <button
           type="button"
           onClick={openCart}
-          className="h-12 text-sm font-semibold text-neutral-400 underline-offset-4 hover:text-white hover:underline"
+          className="flex h-12 items-center justify-center rounded-full border border-white/15 text-sm font-semibold text-neutral-200 transition-colors hover:border-bj-yellow hover:text-white"
         >
-          Ver mi pedido
+          {itemsCount > 0 ? `Ver mi pedido (${itemsCount})` : "Ver mi pedido"}
         </button>
       </div>
 
       {ready && (
-        <p className={`text-center text-sm ${isOpen ? "text-neutral-500" : "text-red-200"}`}>
+        <p className={`text-center text-sm ${isOpen ? "text-neutral-400" : "text-red-200"}`}>
           {isOpen
             ? `Recojo listo en ${formatPrepTime()} o delivery cercano.`
             : `Ya cerramos. Deja tu pre-orden para recojo: volvemos ${nextOpenLabel || "pronto"}.`}
