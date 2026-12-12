@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 /* --- TOKENS DE MARCA (docs/DESIGN.md §2) ---
    Generan utilidades: bg-bj-yellow, text-bj-silver, border-bj-surface-2, etc. */
@@ -86,17 +85,6 @@ p, blockquote, li {
   letter-spacing: 0.12em;
   padding: 4px 10px;
   border-radius: 4px;
-}
-
-.block-yellow {
-  background-color: var(--color-bj-yellow);
-  color: #000000;
-  font-family: var(--font-anton), Impact, sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border: 2px solid #000000;
-  display: inline-block;
 }
 
 /* Retícula decorativa: solo en fondos, nunca detrás de formularios. */
