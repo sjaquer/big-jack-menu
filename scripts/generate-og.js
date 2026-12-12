@@ -172,7 +172,7 @@ async function generateOgImage() {
 
   <!-- D. SUBTÍTULO / PROPUESTA DE VALOR -->
   <text x="65" y="318" class="font-poppins" font-weight="600" font-size="17" fill="#E5E7EB">
-    Carne 100% de res, queso derretido y salsas de la casa.
+    Carne 100% res, queso derretido y papas incluidas.
   </text>
   <text x="65" y="344" class="font-poppins" font-weight="400" font-size="15" fill="#9CA3AF">
     ${restaurantInfo.slogan}

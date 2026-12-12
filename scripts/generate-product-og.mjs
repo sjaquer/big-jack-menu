@@ -63,7 +63,7 @@ async function photo(item) {
 
 async function render(item, logo) {
   const isBurger = item.name.startsWith("Hamburguesa ");
-  const eyebrow = isBurger ? "HAMBURGUESA" : (categoryInfo[item.category]?.title || "").toUpperCase();
+  const eyebrow = isBurger ? "HAMBURGUESA · INCLUYE PAPAS" : (categoryInfo[item.category]?.title || "").toUpperCase();
   const name = (isBurger ? item.name.slice("Hamburguesa ".length) : item.name).toUpperCase();
   const { lines, size } = fitLines(name, TEXT_MAX, 120);
   const min = Math.min(...item.options.map((o) => o.price));
