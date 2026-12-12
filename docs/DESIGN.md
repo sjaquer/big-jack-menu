@@ -68,7 +68,7 @@ Escala habitual: H1 hero `text-4xl → sm:text-7xl → md:text-8xl`; títulos de
 | `.scroll-hero` + `.hero-*` | Hero animado por scroll (`--p` de 0 a 1, lo escribe `useScrollProgress`). |
 | `.reveal` | Aparición al entrar en pantalla (CSS `animation-timeline: view()`; sin soporte, se muestra directo). |
 | `Dialog` (`app/components/Dialog.js`) | Drawer y hojas: foco atrapado, `Esc`, devuelve el foco, bloquea scroll. |
-| `.block-yellow`, `.tag-streetwear` | Heredadas; usar solo en piezas puntuales (no en la carta). |
+| `.tag-streetwear` | Heredada; usar solo en piezas puntuales (p. ej. 404, no en la carta). |
 
 ## 4. Patrones de UI
 
@@ -100,7 +100,7 @@ Escala habitual: H1 hero `text-4xl → sm:text-7xl → md:text-8xl`; títulos de
 
 1. Usar los tokens de §2 (`bg-bj-yellow`, `text-bj-silver`…); nada de hex sueltos.
 2. No introducir nuevos tonos de amarillo/dorado; `#D99133` queda prohibido.
-3. No usar clases que no existan (verificar en `globals.css` o en Tailwind). Las utilidades `animate-in`, `zoom-in-*`, `slide-in-from-*` vienen de `tw-animate-css`, instalado e importado en `globals.css`.
+3. No usar clases que no existan (verificar en `globals.css` o en Tailwind). Usar las animaciones propias definidas en `globals.css`.
 4. Antes de agregar un elemento, preguntarse si ayuda a pedir. Reutilizar `Dialog`, `btn-streetwear` y los ítems de la carta antes de crear estilos nuevos.
 5. Mensajes al usuario en español con tildes; tono directo.
 6. Probar en 360 px de ancho y en desktop.
