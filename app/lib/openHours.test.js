@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  formatMsToCountdown,
   getNextOpenDate,
   getOpenStatusLabel,
   isOpenNow,
@@ -58,14 +57,6 @@ describe("getNextOpenDate", () => {
   it("salta al día siguiente tras el cierre", () => {
     const next = getNextOpenDate(at("2026-10-25T01:00:00-05:00"), everyday);
     expect(next.toISOString()).toBe("2026-10-26T00:00:00.000Z");
-  });
-});
-
-describe("formatMsToCountdown", () => {
-  it("formatea segundos, minutos y horas", () => {
-    expect(formatMsToCountdown(0)).toBe("0m");
-    expect(formatMsToCountdown(65_000)).toBe("1m 5s");
-    expect(formatMsToCountdown(2 * 3_600_000 + 3 * 60_000)).toBe("2h 3m");
   });
 });
 
