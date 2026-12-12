@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import { menuItems } from "../../../data/menuData";
-import { MAX_QTY_PER_ITEM, PRIMARY_CATEGORIES, SIDES_CATEGORY, UPSELL_SLUGS } from "../constants";
+import { MAX_QTY_PER_ITEM, PRIMARY_CATEGORIES, UPSELL_SLUGS } from "../constants";
 
 const UPSELL_ITEMS = UPSELL_SLUGS.map((slug) => menuItems.find((item) => item.slug === slug)).filter(
   (item) => item && item.available !== false
