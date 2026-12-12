@@ -9,7 +9,8 @@ export const restaurantInfo = {
   // RUC en trámite de cambio: vuelve en enero 2027 (ver REMEDIATION_PLAN.md, "Enero 2027").
   // Mientras sea null no se muestra en ninguna parte.
   ruc: null,
-  slogan: "No vendemos humo. Vendemos carne, fuego y barrio.",
+  // Firma oficial (manual de marca B2, 2026-11-29). "No vendemos humo…" queda en el banco de frases.
+  slogan: "La caleta del Centro. Nunca falla.",
   description:
     "Hamburguesas gruesas a la plancha en el Centro de Lima. Carne de res, queso derretido y salsas de la casa. Pide por la web para recojo o delivery.",
   // Horarios por día (0 = domingo … 6 = sábado), hora de Lima.

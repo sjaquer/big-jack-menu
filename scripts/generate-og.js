@@ -172,7 +172,7 @@ async function generateOgImage() {
     Carne 100% de res, queso derretido y salsas de la casa.
   </text>
   <text x="65" y="344" class="font-poppins" font-weight="400" font-size="15" fill="#9CA3AF">
-    No vendemos humo. Vendemos carne, fuego y barrio.
+    ${restaurantInfo.slogan}
   </text>
 
   <!-- E. BLOQUE DE INFORMACIÓN IMPORTANTE (Badges con iconos vectoriales limpios) -->

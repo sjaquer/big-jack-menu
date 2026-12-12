@@ -5,7 +5,7 @@
 
 ## 1. Contexto
 
-**BIG JACK** es una hamburguesería en el Centro de Lima, Perú ("No vendemos humo. Vendemos carne, fuego y barrio."). Atiende de noche, con recojo en local y delivery coordinado por inDrive o por Rappi.
+**BIG JACK** es una hamburguesería en el Centro de Lima, Perú ("La caleta del Centro. Nunca falla."). Atiende de noche, con recojo en local y delivery coordinado por inDrive o por Rappi.
 
 **Big Jack Menu** es su carta digital y canal de pedidos directo. Reemplaza el pedido manual por WhatsApp con un flujo que:
 1. permite armar el pedido con precios y reglas de la casa, y
