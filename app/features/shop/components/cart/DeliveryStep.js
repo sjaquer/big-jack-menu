@@ -46,7 +46,7 @@ export default function DeliveryStep() {
             href={restaurantInfo.contact.googleMapsLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-bj-yellow"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-bj-yellow hover:underline"
           >
             Mapa <ArrowUpRight size={14} aria-hidden="true" />
           </a>
@@ -88,9 +88,9 @@ export default function DeliveryStep() {
             placeholder="Dpto. 302, torre B…"
             maxLength={160}
           />
-          <p className="text-xs leading-relaxed text-neutral-500">
+          <p className="text-xs leading-relaxed text-neutral-400">
             El envío se coordina por inDrive (tarifa aparte). También estamos en{" "}
-            <a href={restaurantInfo.deliveryApps.rappi} target="_blank" rel="noopener noreferrer" className="text-neutral-300 underline underline-offset-2">
+            <a href={restaurantInfo.deliveryApps.rappi} target="_blank" rel="noopener noreferrer" className="text-neutral-200 underline underline-offset-2">
               Rappi
             </a>
             .

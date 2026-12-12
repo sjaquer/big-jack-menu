@@ -58,11 +58,11 @@ export default function SiteFooter() {
           </ul>
         </nav>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-neutral-400">
           * Las imágenes y presentaciones de los productos mostrados en esta web son de carácter referencial.
         </p>
 
-        <p className="text-xs leading-relaxed text-neutral-600">
+        <p className="text-xs leading-relaxed text-neutral-400">
           © {new Date().getFullYear()} {restaurantInfo.legalName}
           {restaurantInfo.ruc && ` · RUC ${restaurantInfo.ruc}`} · WhatsApp {formatPhone()}
         </p>

@@ -81,7 +81,7 @@ export default function OrderConfirmation() {
             >
               Cerrar
             </button>
-            <p className="text-center text-xs text-neutral-500">WhatsApp BIG JACK: {confirmation.whatsappContact}</p>
+            <p className="text-center text-xs text-neutral-400">WhatsApp BIG JACK: {confirmation.whatsappContact}</p>
           </div>
         </>
       )}

@@ -98,7 +98,7 @@ export default function LinksPage() {
         </a>
 
         <section aria-labelledby="links-apps" className="mt-12">
-          <h2 id="links-apps" className="mb-4 text-sm font-medium text-neutral-500">
+          <h2 id="links-apps" className="mb-4 text-sm font-medium text-neutral-400">
             Pide por app
           </h2>
           <ul className={`grid gap-3 ${DELIVERY_APPS.length > 1 ? "grid-cols-2" : ""}`}>
@@ -115,7 +115,7 @@ export default function LinksPage() {
                   <Image src={app.icon} alt="" width={48} height={48} className="rounded-2xl" />
                   <span>
                     <span className="block text-lg font-bold text-white">{app.name}</span>
-                    <span className="text-xs text-neutral-500">Delivery a tu puerta</span>
+                    <span className="text-xs text-neutral-400">Delivery a tu puerta</span>
                   </span>
                 </a>
               </li>
@@ -134,12 +134,12 @@ export default function LinksPage() {
                   <Icon size={20} className="shrink-0 text-bj-yellow" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-white">{label}</span>
-                    <span className="block truncate text-sm text-neutral-500">{detail}</span>
+                    <span className="block truncate text-sm text-neutral-400">{detail}</span>
                   </span>
                   {href && (
                     <ChevronRight
                       size={18}
-                      className="shrink-0 text-neutral-600 transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                      className="shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-white"
                       aria-hidden="true"
                     />
                   )}
@@ -165,7 +165,7 @@ export default function LinksPage() {
           ))}
         </ul>
 
-        <footer className="mt-12 space-y-2 text-center text-xs text-neutral-600">
+        <footer className="mt-12 space-y-2 text-center text-xs text-neutral-400">
           <p>
             {restaurantInfo.legalName}
             {restaurantInfo.ruc && ` · RUC ${restaurantInfo.ruc}`}

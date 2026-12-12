@@ -20,7 +20,7 @@ export default function CategoryNav({ sections, activeId, onNavigate, className 
                 onClick={() => onNavigate?.(section.id)}
                 aria-current={isActive ? "true" : undefined}
                 className={`relative flex min-h-12 items-center text-sm font-semibold transition-colors ${
-                  isActive ? "text-white" : "text-neutral-500 hover:text-neutral-200"
+                  isActive ? "text-white" : "text-neutral-400 hover:text-white"
                 }`}
               >
                 {section.navLabel}

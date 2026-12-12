@@ -16,9 +16,9 @@ function EmptyCart({ onPick, onBrowse }) {
       <p className="font-anton text-5xl uppercase leading-[0.9] text-white">
         Todavía
         <br />
-        <span className="text-neutral-600">nada.</span>
+        <span className="text-neutral-500">nada.</span>
       </p>
-      <p className="mt-4 text-neutral-400">Así no se puede, vecino. Empieza por una de estas:</p>
+      <p className="mt-4 text-neutral-300">Así no se puede, vecino. Empieza por una de estas:</p>
 
       <ul className="mt-8 divide-y divide-white/10">
         {POPULAR.map((item) => (
@@ -29,7 +29,7 @@ function EmptyCart({ onPick, onBrowse }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-white group-hover:text-bj-yellow">{item.name}</span>
-                <span className="text-sm text-neutral-500">{formatPrice(item.options?.[0]?.price)}</span>
+                <span className="text-sm text-neutral-400">{formatPrice(item.options?.[0]?.price)}</span>
               </span>
             </button>
           </li>
@@ -75,7 +75,7 @@ export default function CartItemList() {
       <button
         type="button"
         onClick={() => showToast({ type: "confirm", message: "¿Vaciamos todo el pedido?", onConfirm: clearCart })}
-        className="mt-8 text-xs font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-red-300 hover:underline"
+        className="mt-6 inline-flex min-h-11 items-center text-xs font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-red-300 hover:underline"
       >
         Vaciar pedido
       </button>

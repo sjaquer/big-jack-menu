@@ -20,7 +20,7 @@ export default function CartFooter({ step, onContinue }) {
           <p className="text-sm text-neutral-400">
             Total · {itemsCount} {itemsCount === 1 ? "producto" : "productos"}
           </p>
-          {isCheckout && isDelivery && <p className="text-xs text-neutral-600">+ envío por coordinar</p>}
+          {isCheckout && isDelivery && <p className="text-xs text-neutral-400">+ envío por coordinar</p>}
         </div>
         <p className="font-anton text-4xl leading-none text-white">{formatPrice(total)}</p>
       </div>
@@ -53,7 +53,7 @@ export default function CartFooter({ step, onContinue }) {
       </button>
 
       {isCheckout && (
-        <p className="mt-3 text-center text-[11px] text-neutral-500">
+        <p className="mt-3 text-center text-[11px] text-neutral-400">
           Tus datos se usan para procesar tu pedido. Consulta nuestra{" "}
           <Link href="/privacidad" target="_blank" className="underline hover:text-white">
             política de privacidad

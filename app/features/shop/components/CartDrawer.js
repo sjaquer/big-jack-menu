@@ -16,7 +16,7 @@ const STEPS = { cart: { title: "Tu pedido", index: 1 }, checkout: { title: "Entr
 
 // Carrito en dos pasos: 1) revisar el pedido, 2) entrega, datos y pago.
 export default function CartDrawer() {
-  const { isCartOpen, closeCart, cart, itemsCount, total, notice, clearNotice } = useShop();
+  const { isCartOpen, closeCart, cart, itemsCount, total, notice, clearNotice, order } = useShop();
   const [requestedStep, setRequestedStep] = useState("cart");
   const step = cart.length === 0 ? "cart" : requestedStep;
   const bodyRef = useRef(null);
@@ -68,9 +68,14 @@ export default function CartDrawer() {
 
       <div ref={bodyRef} className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8 pt-2">
         {notice && (
-          <p role="status" className="mt-4 flex items-start gap-3 text-sm text-bj-yellow">
+          <p role="status" className="mt-4 flex items-center gap-3 text-sm text-bj-yellow">
             <span className="flex-1">{notice}</span>
-            <button type="button" onClick={clearNotice} className="shrink-0 text-neutral-500 hover:text-white" aria-label="Cerrar aviso">
+            <button
+              type="button"
+              onClick={clearNotice}
+              className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-neutral-400 hover:text-white"
+              aria-label="Cerrar aviso"
+            >
               <X size={16} />
             </button>
           </p>
@@ -83,14 +88,21 @@ export default function CartDrawer() {
             <button
               type="button"
               onClick={() => setRequestedStep("cart")}
-              className="mt-4 flex w-full items-center justify-between rounded-2xl bg-white/[0.04] px-4 py-3 text-sm text-neutral-300 hover:bg-white/[0.07]"
+              className="mt-4 flex min-h-12 w-full items-center justify-between rounded-2xl bg-white/[0.04] px-4 py-3 text-sm text-neutral-300 hover:bg-white/[0.07]"
             >
               <span>
                 {itemsCount} {itemsCount === 1 ? "producto" : "productos"} · {formatPrice(total)}
               </span>
               <span className="font-semibold text-bj-yellow">Editar</span>
             </button>
-            <form onSubmit={(event) => event.preventDefault()} className="mt-10 space-y-12" aria-label="Datos del pedido">
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                order.submit();
+              }}
+              className="mt-10 space-y-12"
+              aria-label="Datos del pedido"
+            >
               <DeliveryStep />
               <CustomerStep />
               <PaymentStep />

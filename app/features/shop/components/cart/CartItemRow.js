@@ -14,7 +14,7 @@ export default function CartItemRow({ item, onQuantity, onRemove }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="font-semibold leading-tight text-white">{item.name}</p>
-        <p className="mt-1 truncate text-xs text-neutral-500">{item.optionLabel}</p>
+        <p className="mt-1 truncate text-xs text-neutral-400">{item.optionLabel}</p>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           <QuantityStepper

@@ -13,9 +13,9 @@ export default function FaqSection() {
           <details key={item.question} className="group">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold text-white [&::-webkit-details-marker]:hidden">
               {item.question}
-              <Plus size={20} className="shrink-0 text-neutral-500 transition-transform group-open:rotate-45" aria-hidden="true" />
+              <Plus size={20} className="shrink-0 text-neutral-400 transition-transform group-open:rotate-45" aria-hidden="true" />
             </summary>
-            <p className="max-w-xl pb-6 leading-relaxed text-neutral-400">{item.answer}</p>
+            <p className="max-w-xl pb-6 leading-relaxed text-neutral-300">{item.answer}</p>
           </details>
         ))}
       </div>

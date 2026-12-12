@@ -39,7 +39,7 @@ export default function ScrollHero({ fromPrice, area }) {
               a la plancha
             </span>
           </h1>
-          <p className="hero-hint mt-14 text-[11px] uppercase tracking-[0.35em] text-neutral-500" aria-hidden="true">
+          <p className="hero-hint mt-14 text-[11px] uppercase tracking-[0.35em] text-neutral-400" aria-hidden="true">
             Desliza
           </p>
         </div>

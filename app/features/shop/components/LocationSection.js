@@ -12,23 +12,23 @@ export default function LocationSection() {
 
   return (
     <section id="ubicacion" aria-labelledby="ubicacion-title" className="mx-auto max-w-3xl px-5 py-32 sm:py-40">
-      <p className="reveal text-sm text-neutral-500">La caleta queda en el {area}</p>
+      <p className="reveal text-sm text-neutral-400">La caleta queda en el {area}</p>
       <h2 id="ubicacion-title" className="reveal mt-4 font-anton text-[clamp(3rem,13vw,6.5rem)] uppercase leading-[0.9] text-white">
         {street}
       </h2>
-      <p className="reveal mt-3 text-neutral-400">
+      <p className="reveal mt-3 text-neutral-300">
         {locality} {postalCode}
       </p>
 
       <dl className="reveal mt-12 space-y-2 text-lg">
         {groupSchedule().map((row) => (
           <div key={row.days} className="flex flex-wrap gap-x-3">
-            <dt className="text-neutral-500">{row.days}</dt>
+            <dt className="text-neutral-400">{row.days}</dt>
             <dd className="font-semibold text-white">{row.hours}</dd>
           </div>
         ))}
         <div className="flex flex-wrap gap-x-3">
-          <dt className="text-neutral-500">Recojo</dt>
+          <dt className="text-neutral-400">Recojo</dt>
           <dd className="font-semibold text-white">listo en {formatPrepTime()}</dd>
         </div>
       </dl>

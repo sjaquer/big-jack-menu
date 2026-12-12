@@ -39,7 +39,7 @@ export default function CartSuggestions() {
                 </span>
               </span>
               <span className="mt-2 block truncate text-sm font-medium text-white">{item.name}</span>
-              <span className="text-xs text-neutral-500">{formatPrice(item.options?.[0]?.price)}</span>
+              <span className="text-xs text-neutral-400">{formatPrice(item.options?.[0]?.price)}</span>
             </button>
           </li>
         ))}
