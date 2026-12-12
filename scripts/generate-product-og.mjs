@@ -50,7 +50,9 @@ function logoMarkup() {
   const svg = fs.readFileSync(path.join(ROOT, "public/brand/logo-horizontal.svg"), "utf8");
   const [vx, vy, vw, vh] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
   const s = Math.min(230 / vw, 70 / vh);
-  const inner = svg.replace(/^<svg[^>]*>|<\/svg>$/g, "").replace(/<title>.*?<\/title>/, "");
+  const inner = svg
+    .match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1]
+    .replace(/<(title|metadata)>[\s\S]*?<\/\1>/g, "");
   return `<g transform="translate(${LEFT - vx * s} ${52 - vy * s}) scale(${s})">${inner}</g>`;
 }
 

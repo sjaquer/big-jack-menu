@@ -61,7 +61,10 @@ async function generateOgImage() {
   const logoSvg = fs.readFileSync('public/brand/logo-horizontal.svg', 'utf8');
   const [vx, vy, vw, vh] = logoSvg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
   const logoScale = Math.min(380 / vw, 110 / vh);
-  const brandLogo = `<g transform="translate(${65 - vx * logoScale} ${92 - vy * logoScale}) scale(${logoScale})">${logoSvg.replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<title>.*?<\/title>/, '')}</g>`;
+  const logoInner = logoSvg
+    .match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1]
+    .replace(/<(title|metadata)>[\s\S]*?<\/\1>/g, '');
+  const brandLogo = `<g transform="translate(${65 - vx * logoScale} ${92 - vy * logoScale}) scale(${logoScale})">${logoInner}</g>`;
 
   // SVG con el diseño refinado
   const svg = `
