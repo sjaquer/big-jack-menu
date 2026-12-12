@@ -154,7 +154,7 @@
 | SEC-09 | Respuesta normalizada al cliente; la del ERP solo en el log del servidor. |
 | SEC-10 | `eventId` con aleatoriedad criptográfica. |
 | — | Analytics: con GTM los eventos ya no se envían dos veces (dataLayer + gtag). |
-| — | Dependencias: React 19.3.1, Tailwind 4.3.3, nodemailer 10.3.1, lucide-react 1.66, ESLint 9.39.5. `opentype.js` se queda en 1.3.4 (la 2.0 genera trazos con `NaN` en textos completos). `npm audit --omit=dev` = 0. Quedan 16 avisos **moderados solo de desarrollo** (`minimatch` < 11 en la cadena de ESLint, ReDoS con patrones controlados por nosotros); ESLint 10 no los resuelve. Riesgo aceptado. |
+| — | Dependencias: Next.js 16.5.1, React 19.3.1, Tailwind 4.3.5, nodemailer 10.6.6, lucide-react 1.90.0, Vitest 5.1.2, ESLint 9.39.5. `opentype.js` se queda en 1.3.4 (la 2.0 genera trazos con `NaN` en textos completos). `npm audit --omit=dev` = 0. Quedan 8 avisos **solo de desarrollo** en la cadena de ESLint (`minimatch` en `typescript-eslint` y `cross-spawn` en Windows). Riesgo aceptado. |
 
 **Pendientes de seguridad:** SEC-04 (rate-limit persistente: Upstash/Vercel KV o Vercel Firewall), Turnstile en el Libro (SEC-06, al reactivarlo), SEC-06 y validación de longitudes del Libro al reactivarlo (enero), SEC-11 (dejar solo `WEBHOOK_MENU_SECRET` cuando se confirme el nombre usado en Vercel). LEG-04 resuelto con `/privacidad`.
 

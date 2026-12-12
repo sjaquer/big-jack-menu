@@ -77,8 +77,8 @@ Escala habitual: H1 hero `text-4xl → sm:text-7xl → md:text-8xl`; títulos de
 | Header mínimo: logo + bolsa con contador | `app/components/SiteHeader.js` |
 | Hero en scroll: titular → fundido a pantalla completa de la hamburguesa que crece → frases → un CTA | `features/shop/components/hero/ScrollHero.js` |
 | Navegación de la carta: texto con subrayado amarillo en la sección visible (scroll-spy), fija bajo el header | `menu/CategoryNav.js` |
-| Plato estrella: foto grande, nombre enorme, precio y botón circular "+" | `menu/FeatureItem.js` |
-| Complemento: fila con miniatura, nombre, precio y "+" con borde | `menu/CompactItem.js` |
+| Plato estrella: foto 1:1 completa, nombre enorme, precio y botón pill "Elegir" / "Agregar" | `menu/FeatureItem.js` |
+| Complemento: fila con miniatura, nombre, precio y botón pill "Agregar" | `menu/CompactItem.js` |
 | Hoja de producto (bottom sheet en móvil) con radios nativos y cantidad | `overlays/ProductSheet.js` |
 | Carrito en dos pasos ("Tu pedido" → "Entrega y pago") con barra de progreso; filas sin cajas, "−" que pasa a papelera en 1 unidad, sugerencias en carrusel, CTA amarillo `rounded-full` | `CartDrawer.js`, `cart/` |
 | Campos: superficie `bg-white/[0.06]` sin borde, etiqueta visible; selecciones con control segmentado en cápsula | `cart/Field.js`, `cart/SegmentedChoice.js` |
