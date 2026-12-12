@@ -58,15 +58,3 @@ export function formatAddress(address = restaurantInfo.address, { full = false }
   }
   return [address.street, address.area].filter(Boolean).join(", ");
 }
-
-// Embed de Google Maps por dirección (no requiere API key).
-export function mapEmbedUrl(address = restaurantInfo.address) {
-  const query = `${restaurantInfo.name}, ${formatAddress(address, { full: true })}, Perú`;
-  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=17&output=embed`;
-}
-
-export const socialLinks = [
-  { id: "instagram", label: "Instagram", href: instagramUrl() },
-  { id: "tiktok", label: "TikTok", href: restaurantInfo.contact.tiktok },
-  { id: "whatsapp", label: "WhatsApp", href: whatsappUrl() },
-];
