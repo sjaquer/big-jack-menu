@@ -40,7 +40,7 @@ export function buildMenuSections(items = menuItems, categoryList = categories) 
       "@type": "MenuSection",
       name: categoryInfo[category]?.title || category,
       hasMenuItem: items
-        .filter((item) => item.category === category)
+        .filter((item) => item.category === category && item.available !== false)
         .map((item) => ({
           "@type": "MenuItem",
           name: item.name,
@@ -87,7 +87,7 @@ export function buildRestaurantSchema() {
         url: SITE_URL,
         image: [
           absoluteUrl("/images/og-bigjack.jpg"),
-          ...menuItems.filter((item) => item.popular).map((item) => absoluteUrl(item.image)),
+          ...menuItems.filter((item) => item.popular && item.available !== false).map((item) => absoluteUrl(item.image)),
         ],
         logo: absoluteUrl(restaurantInfo.logo),
         address: buildPostalAddress(),
@@ -97,10 +97,30 @@ export function buildRestaurantSchema() {
         priceRange: `${formatPrice(min)} - ${formatPrice(max)}`,
         currenciesAccepted: "PEN",
         paymentAccepted: PAYMENT_METHODS.map((method) => method.label).join(", "),
-        servesCuisine: ["Hamburguesas", "Comida rápida"],
-        areaServed: restaurantInfo.address.area,
+        servesCuisine: ["Hamburguesas artesanales", "Hamburguesas a la plancha", "Hamburguesas con papas fritas", "Comida rápida"],
+        areaServed: [
+          { "@type": "Place", name: "Centro de Lima" },
+          { "@type": "Place", name: "Cercado de Lima" },
+          { "@type": "City", name: "Lima" },
+        ],
         openingHoursSpecification: buildOpeningHoursSpecification(),
         acceptsReservations: false,
+        potentialAction: {
+          "@type": "OrderAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: absoluteUrl("/#menu"),
+            inLanguage: "es-PE",
+            actionPlatform: [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform",
+            ],
+          },
+          deliveryMethod: [
+            "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+            "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
+          ],
+        },
         hasMenu: {
           "@type": "Menu",
           url: absoluteUrl("/#menu"),
@@ -124,8 +144,9 @@ export function buildProductSchema(item) {
         "@type": "Product",
         "@id": `${url}#product`,
         name: item.name,
+        sku: item.sku,
         description: item.description,
-        image: absoluteUrl(item.image),
+        image: [absoluteUrl(`/images/og/${item.slug}.jpg`), absoluteUrl(item.image)],
         url,
         category,
         brand: { "@type": "Brand", name: restaurantInfo.name },
@@ -135,6 +156,16 @@ export function buildProductSchema(item) {
           lowPrice: min.toFixed(2),
           highPrice: max.toFixed(2),
           offerCount: item.options?.length || 1,
+          offers: (item.options || []).map((option) => ({
+            "@type": "Offer",
+            name: option.label,
+            sku: option.sku,
+            price: option.price.toFixed(2),
+            priceCurrency: "PEN",
+            availability:
+              item.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+            url,
+          })),
           availability:
             item.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
           seller: { "@id": RESTAURANT_ID },
@@ -163,7 +194,7 @@ export function getFaqItems() {
   return [
     {
       question: "¿Dónde queda la caleta?",
-      answer: `En ${formatAddress(restaurantInfo.address, { full: true })}. Puedes venir a recoger o pedir delivery. Si te pierdes, el botón «Cómo llegar» no falla.`,
+      answer: `En ${formatAddress(restaurantInfo.address, { full: true })} (Cercado de Lima). Puedes venir a recoger o pedir delivery. Si te pierdes, el botón «Cómo llegar» no falla.`,
     },
     {
       question: "¿A qué hora atienden?",

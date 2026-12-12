@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { categoryInfo, menuItems, restaurantInfo } from "../../../data/menuData";
 import { formatPrice, getPriceRange } from "../../../lib/format";
+import { formatPrepTime } from "../../../lib/schedule";
 import { absoluteUrl } from "../../../lib/site";
 import JsonLd from "../../../components/JsonLd";
 import { buildProductSchema } from "../../../features/shop/seo";
@@ -11,7 +12,7 @@ import ProductAddToCart from "./ProductAddToCart";
 const findProduct = (slug) => menuItems.find((item) => item.slug === slug);
 
 export function generateStaticParams() {
-  return menuItems.map((item) => ({ slug: item.slug }));
+  return menuItems.filter((item) => item.available !== false).map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
 
   const { min, max } = getPriceRange(product);
   const price = min === max ? formatPrice(min) : `Desde ${formatPrice(min)}`;
-  const description = `${product.description} ${price}. Pídela en el Centro de Lima para recojo o delivery.`;
+  const description = `${product.description} ${price}. Pídela en el Centro de Lima (Cercado de Lima) para recojo en ${formatPrepTime()} o delivery.`;
   // Previsualización 1200×630 en JPG (scripts/generate-product-og.mjs): se ve bien en WhatsApp, Facebook y X.
   const image = {
     url: absoluteUrl(`/images/og/${product.slug}.jpg`),

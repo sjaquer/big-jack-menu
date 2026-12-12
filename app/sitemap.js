@@ -29,7 +29,7 @@ export default function sitemap() {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
-      images: [absoluteUrl(item.image)],
+      images: [absoluteUrl(`/images/og/${item.slug}.jpg`), absoluteUrl(item.image)],
     }));
 
   return [...pages, ...products];

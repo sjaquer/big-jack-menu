@@ -1,7 +1,8 @@
 import { Anton, Poppins } from "next/font/google";
 import "./globals.css";
-import { restaurantInfo } from "./data/menuData";
+import { menuItems, restaurantInfo } from "./data/menuData";
 import JsonLd from "./components/JsonLd";
+import { formatPrice, getMenuPriceRange } from "./lib/format";
 import { formatPrepTime } from "./lib/schedule";
 import { buildRestaurantSchema } from "./features/shop/seo";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
@@ -21,13 +22,14 @@ const anton = Anton({
   display: "swap",
 });
 
-const TITLE = "BIG JACK | Hamburguesas artesanales en el Centro de Lima";
-const DESCRIPTION = `Hamburguesas gruesas a la plancha en el Centro de Lima: carne de res, queso que chorrea y salsas de la casa. Arma tu pedido y recógelo en ${formatPrepTime()} o pide delivery.`;
+const { min: FROM_PRICE } = getMenuPriceRange(menuItems.filter((item) => item.category === "LAS INTOCABLES" && item.available !== false));
+const TITLE = "BIG JACK | Hamburguesas artesanales con papas en el Centro de Lima";
+const DESCRIPTION = `Hamburguesas gruesas 100% res a la plancha con papas fritas incluidas desde ${formatPrice(FROM_PRICE)} en el Centro de Lima (Pje. Larrabure 142). Recojo en ${formatPrepTime()} o delivery nocturno.`;
 const OG_IMAGE = {
   url: "/images/og-bigjack.jpg",
   width: 1200,
   height: 630,
-  alt: "BIG JACK, hamburguesas en el Centro de Lima",
+  alt: "BIG JACK: hamburguesas gruesas a la plancha con papas incluidas en el Centro de Lima",
 };
 
 export const viewport = {
@@ -45,9 +47,15 @@ export const metadata = {
   applicationName: restaurantInfo.name,
   keywords: [
     "hamburguesas centro de lima",
+    "hamburguesas cercado de lima",
     "hamburguesas artesanales lima",
-    "hamburguesas gruesas",
-    "delivery de hamburguesas lima",
+    "hamburguesas con papas incluidas lima",
+    "hamburguesas a la plancha lima",
+    "hamburguesas de noche lima",
+    "delivery hamburguesas centro de lima",
+    "hamburguesa royal lima",
+    "hamburguesa a lo pobre lima",
+    "hamburguesa con tocino lima",
     "big jack lima",
     "carta big jack",
   ],
